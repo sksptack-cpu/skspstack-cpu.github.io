@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Pleasanter QR Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<script>
+(function () {
+  const p = new URLSearchParams(location.search);
+  const user = p.get("u");
+  const pass = p.get("p");
+
+  if (!user || !pass) {
+    document.body.innerText = "ログイン情報が不正です";
+    return;
+  }
+
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = "https://sbs-sokuhaisupport-pleasanter.com/pleasanter/users/login";
+
+  const u = document.createElement("input");
+  u.type = "hidden";
+  u.name = "LoginName";
+  u.value = user;
+
+  const pw = document.createElement("input");
+  pw.type = "hidden";
+  pw.name = "Password";
+  pw.value = pass;
+
+  form.append(u, pw);
+  document.body.appendChild(form);
+  form.submit();
+})();
+</script>
+</body>
+</html>
